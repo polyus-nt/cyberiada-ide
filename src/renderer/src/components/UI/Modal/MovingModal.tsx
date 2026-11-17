@@ -71,10 +71,7 @@ export const MovingModal: React.FC<ModalProps> = ({
     <Window
       {...props}
       id={props.id}
-      className={twMerge(
-        'rounded-lg bg-bg-primary p-6 outline-none scrollbar-thin scrollbar-track-transparent scrollbar-thumb-current',
-        className
-      )}
+      className={twMerge('rounded-lg bg-bg-primary p-6 outline-none', className)}
       header={
         <div className="moving-modal-header relative mb-6 flex w-full items-center justify-between border-b border-border-primary pb-6">
           <h1 className="text-[14px] font-medium">{title}</h1>
@@ -83,9 +80,7 @@ export const MovingModal: React.FC<ModalProps> = ({
       }
     >
       <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-auto scrollbar-thin scrollbar-track-transparent scrollbar-thumb-current">
-          {children}
-        </div>
+        <div className="min-h-0 flex-1 overflow-auto">{children}</div>
 
         {hasFooter && (
           <div className="moving-modal-footer flex shrink-0 items-center justify-end gap-2 pt-6">
