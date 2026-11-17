@@ -3,7 +3,7 @@
 .react-window-manager *,
 .react-window-manager *::before,
 .react-window-manager *::after {
-  box-sizing: inherit;
+  box-sizing: border-box;
 }
 
 /* Window container */

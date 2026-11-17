@@ -55,7 +55,7 @@
 
   .joint-gardener-settings {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
     align-items: start;
     gap: 16px;
   }
@@ -67,12 +67,6 @@
   .joint-gardener-settings > details:last-child {
     grid-column: 1 / -1;
     margin-top: 0;
-  }
-}
-
-@container joint-workspace (max-width: 380px) {
-  .joint-gardener-settings {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

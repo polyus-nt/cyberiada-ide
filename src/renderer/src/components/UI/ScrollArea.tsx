@@ -152,11 +152,14 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
       resizeObserver.observe(content);
 
       // The content wrapper may have a fixed height while its descendants change
-      // the viewport's scrollHeight, so ResizeObserver alone is not sufficient.
+      // the viewport's scrollHeight. Watch disclosure and tab visibility changes
+      // too, since they do not add/remove nodes or resize the wrapper.
       const mutationObserver = new MutationObserver(updateScrollbar);
       mutationObserver.observe(content, {
         childList: true,
         characterData: true,
+        attributes: true,
+        attributeFilter: ['open', 'hidden'],
         subtree: true,
       });
 
