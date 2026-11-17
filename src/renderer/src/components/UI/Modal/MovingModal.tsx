@@ -80,7 +80,7 @@ export const MovingModal: React.FC<ModalProps> = ({
       }
     >
       <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-auto">{children}</div>
+        <div className="min-h-0 flex-1 overflow-auto pr-3">{children}</div>
 
         {hasFooter && (
           <div className="moving-modal-footer flex shrink-0 items-center justify-end gap-2 pt-6">
