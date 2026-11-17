@@ -36,16 +36,20 @@ export const ComponentAddModal: React.FC<ComponentAddModalProps> = ({
     editor.focus();
   };
 
+  const addComponent = (entry: ComponentEntry) => {
+    onSubmit(
+      entry.idx,
+      entry.singletone ? undefined : modelController.validator.getComponentName(entry.idx)
+    );
+    onRequestClose();
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!cursor) return;
 
-    onSubmit(
-      cursor.idx,
-      cursor.singletone ? undefined : modelController.validator.getComponentName(cursor.idx)
-    );
-    onRequestClose();
+    addComponent(cursor);
   };
 
   const onRequestClose = () => {
@@ -54,7 +58,6 @@ export const ComponentAddModal: React.FC<ComponentAddModalProps> = ({
     setCursor(null);
   };
 
-  // TODO: double click
   // TODO: arrow up, arrow down
   const onCompClick = (entry: ComponentEntry) => {
     setCursor(entry);
@@ -96,6 +99,7 @@ export const ComponentAddModal: React.FC<ComponentAddModalProps> = ({
                 entry.idx === cursor?.idx && 'bg-bg-active'
               )}
               onClick={() => onCompClick(entry)}
+              onDoubleClick={() => addComponent(entry)}
               title={entry.name}
             >
               <img
