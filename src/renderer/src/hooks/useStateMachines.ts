@@ -60,7 +60,7 @@ export const useStateMachines = () => {
     const sm = modelController.model.data.elements.stateMachines[idx];
 
     if (!sm) return;
-    const [canvasId] = modelController.duplicateStateMachine(idx);
+    const [, , canvasId] = modelController.duplicateStateMachine(idx);
 
     modelController.changeHeadControllerId(canvasId);
 
