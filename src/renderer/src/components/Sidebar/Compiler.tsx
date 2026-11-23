@@ -10,7 +10,7 @@ import { useManagerMS } from '@renderer/store/useManagerMS';
 import { CompileCommandResult } from '@renderer/types/CompilerTypes';
 import { Elements, StateMachine } from '@renderer/types/diagram';
 import { Language } from '@renderer/types/tabs';
-import { getDefaultSmSelection, languageMappers } from '@renderer/utils';
+import { languageMappers } from '@renderer/utils';
 
 import { CompilerStatus } from '../Modules/Websocket/ClientStatus';
 
@@ -21,6 +21,12 @@ interface SourceCodeTab {
   language: Language;
 }
 
+interface CompilerTabProps {
+  stateMachines: Record<string, StateMachine>;
+  selectedStateMachines: Record<string, boolean>;
+  setSelectedStateMachines: React.Dispatch<React.SetStateAction<Record<string, boolean>>>;
+}
+
 const COMPILATION_LOG_TAB_ID = 'compilation-log';
 
 const getSourceLanguage = (extension: string): Language => {
@@ -28,12 +34,13 @@ const getSourceLanguage = (extension: string): Language => {
   return ['cpp', 'xml', 'json', 'txt'].includes(language) ? (language as Language) : 'txt';
 };
 
-export const CompilerTab: React.FC = () => {
+export const CompilerTab: React.FC<CompilerTabProps> = ({
+  stateMachines,
+  selectedStateMachines,
+  setSelectedStateMachines,
+}) => {
   const modelController = useModelContext();
   const { compilerData, compilerStatus, secondsUntilCompilerReconnect } = useManagerMS();
-  const stateMachines = modelController.model.useData('', 'elements.stateMachinesId') as {
-    [id: string]: StateMachine;
-  };
   const bearlogaSmId = Object.keys(stateMachines).find((smId) =>
     stateMachines[smId].platform.startsWith('Bearloga')
   );
@@ -42,9 +49,6 @@ export const CompilerTab: React.FC = () => {
   const [sourceTabs, setSourceTabs] = useState<SourceCodeTab[]>([]);
   const [activeContentTab, setActiveContentTab] = useState(COMPILATION_LOG_TAB_ID);
 
-  const [selectedStateMachines, setSelectedStateMachines] = useState<{ [id: string]: boolean }>(
-    getDefaultSmSelection(stateMachines, {})
-  );
   const name = modelController.model.useData('', 'name');
   const isInitialized = modelController.model.useData('', 'isInitialized');
 
@@ -134,10 +138,6 @@ export const CompilerTab: React.FC = () => {
     setSelectedStateMachines(selection);
     if (checked && !smId) setSmId(stateMachineIds[0]);
   };
-
-  useEffect(() => {
-    setSelectedStateMachines((selection) => getDefaultSmSelection(stateMachines, selection));
-  }, [stateMachines]);
 
   useEffect(() => {
     if (!compilerData) return;

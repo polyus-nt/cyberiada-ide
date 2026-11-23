@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { twMerge } from 'tailwind-merge';
 
@@ -16,9 +16,12 @@ import {
 import { ConnectionIndicator } from '@renderer/components/UI/ConnectionIndicator';
 import { MovingModal } from '@renderer/components/UI/Modal/MovingModal';
 import { WithHint } from '@renderer/components/UI/WithHint';
-import { useManagerMS } from '@renderer/store/useManagerMS';
+import { useModelContext } from '@renderer/store/ModelContext';
 import { useFlasher } from '@renderer/store/useFlasher';
+import { useManagerMS } from '@renderer/store/useManagerMS';
 import { useSerialMonitor } from '@renderer/store/useSerialMonitor';
+import { StateMachine } from '@renderer/types/diagram';
+import { getDefaultSmSelection } from '@renderer/utils';
 
 import { CompilerStatus } from './Modules/Websocket/ClientStatus';
 
@@ -88,11 +91,26 @@ type TabName = keyof typeof tabs;
 export const DiagramTabs = () => {
   const [activeTab, setActiveTab] = useState<TabName>('editor');
   const { compilerData, compilerStatus } = useManagerMS();
+  const { model } = useModelContext();
+  const stateMachines = model.useData('', 'elements.stateMachinesId') as Record<string, StateMachine>;
+  const [selectedStateMachines, setSelectedStateMachines] = useState(() =>
+    getDefaultSmSelection(stateMachines, {})
+  );
+
+  useEffect(() => {
+    setSelectedStateMachines((selection) => getDefaultSmSelection(stateMachines, selection));
+  }, [stateMachines]);
 
   const renderTab = () => {
     switch (activeTab) {
       case 'compiler':
-        return <CompilerTab />;
+        return (
+          <CompilerTab
+            stateMachines={stateMachines}
+            selectedStateMachines={selectedStateMachines}
+            setSelectedStateMachines={setSelectedStateMachines}
+          />
+        );
       case 'flasher':
         return <FlasherTab />;
       case 'serialMonitor':
