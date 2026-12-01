@@ -4,4 +4,4 @@
 
 [submodule "build/lapki-compiler"]
 	path = build/lapki-compiler
-	url = ../lapki-compiler.git
+	url = https://github.com/kruzhok-team/lapki-compiler.git
