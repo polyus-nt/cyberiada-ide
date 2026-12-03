@@ -5,3 +5,4 @@
 [submodule "build/lapki-compiler"]
 	path = build/lapki-compiler
 	url = https://github.com/kruzhok-team/lapki-compiler.git
+	branch = 0.6.6-fortress
